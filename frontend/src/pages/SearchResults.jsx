@@ -26,7 +26,7 @@ export default function SearchResults() {
         const response = await axios.get(apiUrl);
         setSearchResults(response.data.products);
       } catch (err) {
-        console.error('Error fetching search results:', err);
+        console.error('Error fetching search results:', err.response ? err.response.data : err.message);
         setError('Failed to load search results.');
       } finally {
         setLoading(false);
@@ -54,7 +54,7 @@ export default function SearchResults() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
         {searchResults.map(product => (
           <div key={product._id} className="border p-4 rounded shadow">
-            <img src={product.imageUrl} alt={product.name} className="w-full h-48 object-cover mb-2 rounded" />
+            <img src={`http://localhost:8080${product.imageUrl}`} alt={product.name} className="w-full h-48 object-cover mb-2 rounded" />
             <h3 className="text-lg font-semibold">{product.name}</h3>
             <p className="text-gray-600">Rs {product.price.toLocaleString()}</p>
             {/* Add more product details as needed */}

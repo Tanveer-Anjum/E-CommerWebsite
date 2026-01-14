@@ -8,9 +8,22 @@ import { useCart } from "../context/CartContext";
 export default function Navbar() {
   const { cart } = useCart();
   const navigate = useNavigate();
+  const [searchTerm, setSearchTerm] = useState(''); // State for search input
   // const [user, setUser] = useState(getUser());
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [user, setUser] = useState(JSON.parse(localStorage.getItem("user")) || null);
+
+  const handleSearch = () => {
+    if (searchTerm.trim()) {
+      navigate(`/search-results?name=${searchTerm}`);
+    }
+  };
+
+  const handleKeyPress = (event) => {
+    if (event.key === 'Enter') {
+      handleSearch();
+    }
+  };
 
  useEffect(() => {
   const interval = setInterval(() => {
@@ -43,8 +56,14 @@ const handleLogout = () => {
           type="text"
           placeholder="Search for products, categories..."
           className="flex-1 outline-none bg-transparent text-white placeholder-gray-400 text-sm"
+          value={searchTerm} // Bind value to state
+          onChange={(e) => setSearchTerm(e.target.value)} // Update state on change
+          onKeyPress={handleKeyPress} // Handle Enter key
         />
-        <FaSearch className="text-gray-400 text-lg ml-2 cursor-pointer hover:text-white transition-colors duration-200" />
+        <FaSearch 
+          className="text-gray-400 text-lg ml-2 cursor-pointer hover:text-white transition-colors duration-200"
+          onClick={handleSearch} // Trigger search on icon click
+        />
       </div>
 
       {/* Right Side Icons & User Menu */}

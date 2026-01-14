@@ -54,7 +54,7 @@ const ReportsTab = () => {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Daily Sales Chart */}
-        <div className="bg-white shadow-lg rounded-lg p-4">
+        <div className="bg-white shadow-lg rounded-lg p-4 text-black">
           <h3 className="font-semibold text-lg mb-4">Daily Sales</h3>
           {dailySales.length ? (
             <ResponsiveContainer width="100%" height={300}>
@@ -68,12 +68,12 @@ const ReportsTab = () => {
               </BarChart>
             </ResponsiveContainer>
           ) : (
-            <p className="text-gray-600">No daily sales data.</p>
+            <p className="text-black">No daily sales data.</p>
           )}
         </div>
 
         {/* Monthly Sales Chart */}
-        <div className="bg-white shadow-lg rounded-lg p-4">
+        <div className="bg-white shadow-lg rounded-lg p-4 text-black">
           <h3 className="font-semibold text-lg mb-4">Monthly Sales</h3>
           {monthlySales.length ? (
             <ResponsiveContainer width="100%" height={300}>
@@ -92,7 +92,7 @@ const ReportsTab = () => {
         </div>
 
         {/* Top Selling Products Chart */}
-        <div className="bg-white shadow-lg rounded-lg p-4">
+        <div className="bg-white shadow-lg rounded-lg p-4 text-black">
           <h3 className="font-semibold text-lg mb-4">Top Selling Products</h3>
           {topProducts.length ? (
             <ResponsiveContainer width="100%" height={300}>
@@ -121,7 +121,7 @@ const ReportsTab = () => {
         </div>
 
         {/* Current Stock Display */}
-        <div className="bg-white shadow-lg rounded-lg p-4">
+        <div className="bg-white shadow-lg rounded-lg p-4 text-black">
           <h3 className="font-semibold text-lg mb-4">Current Stock</h3>
           {currentStock.length ? (
             <ResponsiveContainer width="100%" height={300}>

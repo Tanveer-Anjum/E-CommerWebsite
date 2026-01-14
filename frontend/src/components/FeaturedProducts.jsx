@@ -144,7 +144,7 @@ export default function FeaturedProducts({ categoryType = "new", limit = 8 }) {
         const { data } = await axios.get(`http://localhost:8080/api/products?categoryType=${categoryType}`);
         setProducts(data.products.slice(0, limit)); // Show only 'limit' products
       } catch (err) {
-        console.error("Failed to fetch featured products:", err);
+        console.error("Failed to fetch featured products:", err.response ? err.response.data : err.message);
       } finally {
         setLoading(false);
       }
