@@ -22,3 +22,6 @@ backend/bazzario-6a7831718e33.json
 
 backend/*.json
 *.json
+
+firebase-service-account.json
+bazzario-6a7831718e33.json
